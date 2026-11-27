@@ -1,0 +1,853 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8eee5">
+<title>Somewhere Between Coincidence and You ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600&display=swap');
+
+:root {
+  --cream: #fbf3e9;
+  --paper: #fffaf3;
+  --pink: #e8c9c3;
+  --rose: #bd7e80;
+  --wine: #743e4d;
+  --brown: #70594f;
+  --gold: #c49b70;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'Quicksand', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.scene {
+  min-height: 100svh;
+  display: none;
+  position: relative;
+  overflow: hidden;
+  padding: 65px 22px 95px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: sceneIn .85s ease both;
+}
+
+.scene.active { display: flex; }
+
+@keyframes sceneIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, h3, .serif {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(44px, 9vw, 82px);
+  line-height: 1;
+  color: var(--wine);
+  font-style: italic;
+  margin: 20px 0;
+}
+
+h2 {
+  font-size: clamp(36px, 7vw, 55px);
+  color: var(--wine);
+  line-height: 1.08;
+  margin: 15px 0;
+}
+
+h3 {
+  font-size: 28px;
+  color: var(--wine);
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.95;
+  max-width: 570px;
+  margin: 12px auto;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: var(--rose);
+}
+
+.script {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 23px;
+  color: var(--wine);
+}
+
+.muted {
+  color: #a18a7b;
+  font-size: 12px;
+}
+
+.ornament {
+  color: var(--rose);
+  font-size: 28px;
+  margin: 15px;
+}
+
+.paper {
+  background:
+    radial-gradient(#d7bda9 0.65px, transparent 0.65px);
+  background-size: 13px 13px;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 20% 20%, #efd9d1, transparent 45%),
+    radial-gradient(ellipse at 80% 85%, #ead8c0, transparent 45%),
+    #fbf3e9;
+}
+
+.dark {
+  background:
+    radial-gradient(ellipse at 50% 110%, #63536c, transparent 55%),
+    linear-gradient(150deg, #211f30, #353044 60%, #242335);
+  color: #f7e9df;
+}
+
+.dark h1, .dark h2, .dark h3 { color: #f4d8d2; }
+.dark p { color: #e8dcd8; }
+.dark .eyebrow { color: #e1b8bd; }
+.dark .script { color: #f2cfd0; }
+
+.btn {
+  border: 0;
+  border-radius: 35px;
+  padding: 15px 26px;
+  margin: 9px 5px;
+  background: var(--wine);
+  color: white;
+  box-shadow: 0 6px 20px #743e4d25;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  background: #985b68;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--wine);
+  border: 1px solid var(--rose);
+  box-shadow: none;
+}
+
+.dark .btn-outline {
+  color: #f5e2e0;
+  border-color: #e2b6bb;
+}
+
+.navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  background: #fffaf3ed;
+  backdrop-filter: blur(12px);
+  z-index: 20;
+  border-top: 1px solid #e8d8ca;
+}
+
+.navigation button {
+  background: none;
+  border: 0;
+  color: var(--wine);
+  font-size: 13px;
+  padding: 9px;
+}
+
+#counter {
+  font-size: 10px;
+  color: #a18a7b;
+  letter-spacing: 2px;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--rose);
+  z-index: 30;
+  transition: width .5s;
+}
+
+.card {
+  max-width: 570px;
+  width: 100%;
+  background: #fffaf3;
+  padding: 28px;
+  margin: 20px auto;
+  box-shadow: 0 8px 30px #74534615;
+  border: 1px solid #e8d9ca;
+  border-radius: 4px;
+  text-align: left;
+}
+
+.card p { margin: 12px 0; }
+
+.stamp {
+  display: inline-block;
+  padding: 7px 13px;
+  border: 1px solid #c9988e;
+  color: #a96b70;
+  transform: rotate(-5deg);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.memory-grid {
+  width: 100%;
+  max-width: 650px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px auto;
+}
+
+.memory {
+  background: white;
+  padding: 10px 10px 20px;
+  box-shadow: 0 6px 20px #6c514122;
+  transform: rotate(-2deg);
+}
+
+.memory:nth-child(even) { transform: rotate(2deg); }
+
+.memory-art {
+  min-height: 135px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  background: linear-gradient(145deg, #ead4c9, #f4e8d7);
+}
+
+.memory-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-style: italic;
+  padding-top: 12px;
+  color: var(--wine);
+}
+
+.letter-wrap {
+  width: 230px;
+  height: 155px;
+  position: relative;
+  margin: 35px auto;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.envelope {
+  width: 100%;
+  height: 100%;
+  background: #d8aaa1;
+  position: absolute;
+  bottom: 0;
+  border-radius: 3px;
+  box-shadow: 0 12px 25px #543d392a;
+}
+
+.envelope:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 115px solid transparent;
+  border-right: 115px solid transparent;
+  border-top: 95px solid #bd7d81;
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 3;
+}
+
+.envelope:after {
+  content: '♥';
+  color: white;
+  position: absolute;
+  top: 75px;
+  left: 98px;
+  z-index: 4;
+  font-size: 32px;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+.letter {
+  position: relative;
+  background: #fffaf0;
+  border: 1px solid #e5d2bd;
+  box-shadow: 0 10px 30px #3d303025;
+  max-width: 530px;
+  width: 100%;
+  padding: 28px;
+  margin: 20px auto;
+  display: none;
+  animation: rise .9s ease both;
+}
+
+.letter.show { display: block; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.star {
+  position: absolute;
+  color: #f5d9aa;
+  animation: twinkle 2.5s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  from { opacity: .25; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+.answers {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px;
+}
+
+#answerResult {
+  display: none;
+  max-width: 480px;
+  padding: 24px;
+  margin: 20px auto;
+  border-radius: 12px;
+  background: #fffaf3;
+  color: var(--wine);
+  animation: rise .7s ease;
+}
+
+footer {
+  padding: 25px;
+  font-size: 11px;
+  color: #a18a7b;
+}
+
+@media(max-width:500px) {
+  .scene { padding: 50px 17px 95px; }
+  .memory-art { min-height: 110px; }
+  .card { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- SCENE 1: HELLO -->
+<section class="scene hero active" id="scene0">
+  <div class="ornament">✿ ♡ ✿</div>
+  <div class="eyebrow">A little something for you</div>
+  <h1>Hello, Mandan.</h1>
+  <p>
+    Before you go anywhere, I want you to know
+    that someone made this little corner of the
+    internet especially for you.
+  </p>
+  <div class="script">From your Coconut ♡</div>
+  <button class="btn" onclick="nextScene()">Come in, please →</button>
+  <div class="muted">A story waiting to be turned into pages</div>
+</section>
+
+<!-- SCENE 2: THE INTRO -->
+<section class="scene paper" id="scene1">
+  <div class="eyebrow">A story in little chapters</div>
+  <div class="ornament">❧</div>
+  <h2>Somewhere Between<br>Coincidence and You</h2>
+  <p>
+    Two different groups. Two different plans.
+    A random third group.
+    And a meeting neither of us had planned.
+  </p>
+  <div class="card" style="text-align:center">
+    <div class="stamp">OUR LITTLE STORY</div>
+    <p class="script">
+      "I wasn't looking for a story.
+      Then I met you."
+    </p>
+    <div class="muted">Nepal • Gorakhpur • Pokhara • The Himalayas</div>
+  </div>
+  <button class="btn" onclick="nextScene()">Turn the page ♡</button>
+</section>
+
+<!-- SCENE 3: AIRPORT -->
+<section class="scene" id="scene2">
+  <div class="eyebrow">Chapter one · The beginning</div>
+  <div class="ornament">✈</div>
+  <h2>The airport coincidence</h2>
+  <div class="card">
+    <p>
+      We were travelling with different groups,
+      each with our own plans.
+    </p>
+    <p>
+      You were going towards the Poon Hill trek.
+      I was going there too, with my friend.
+    </p>
+    <p>
+      And somehow, through a third group,
+      our paths crossed at Gorakhpur airport.
+    </p>
+    <p>
+      Neither of us had any idea that this random
+      meeting would turn into a story like this.
+    </p>
+  </div>
+  <div class="script">Funny how life makes its own plans.</div>
+  <button class="btn" onclick="nextScene()">And then came Pokhara →</button>
+</section>
+
+<!-- SCENE 4: POKHARA -->
+<section class="scene paper" id="scene3">
+  <div class="eyebrow">Chapter two · Pokhara</div>
+  <h2>The city where I started noticing you</h2>
+  <div class="ornament">🏔 ♡</div>
+  <div class="card">
+    <h3>Day one</h3>
+    <p>
+      We were still doing our own things.
+      You went out separately, and I had my own
+      plans. Two little stories, still separate.
+    </p>
+    <h3>The bungee jump</h3>
+    <p>
+      You were scared of heights.
+      You weren't even sure you wanted to jump.
+      But between your friends encouraging you
+      and me being there, you actually did it!
+    </p>
+    <p>
+      I still find it funny and adorable
+      that you were so scared.
+    </p>
+  </div>
+  <button class="btn" onclick="nextScene()">One car ride later... →</button>
+</section>
+
+<!-- SCENE 5: SONGS -->
+<section class="scene" id="scene4">
+  <div class="eyebrow">Chapter three · The little signs</div>
+  <div class="ornament">♫</div>
+  <h2>Your songs, my singing</h2>
+  <div class="card">
+    <p>
+      On the way back to Pokhara from the bungee
+      jump, I played the songs you liked.
+    </p>
+    <p>
+      I was singing along, and then there were
+      those little eye contacts.
+    </p>
+    <p>
+      You know the kind. The ones that seem
+      completely ordinary to everyone else,
+      but somehow feel different to the two
+      people sharing them.
+    </p>
+    <p>
+      Later, we went out for a walk with everyone.
+      And honestly, I think we both knew
+      there was a little something happening.
+    </p>
+  </div>
+  <div class="script">The eye contacts were getting suspicious. ♡</div>
+  <button class="btn" onclick="nextScene()">Next memory →</button>
+</section>
+
+<!-- SCENE 6: TREK -->
+<section class="scene paper" id="scene5">
+  <div class="eyebrow">Chapter four · The mountains</div>
+  <div class="ornament">🏔</div>
+  <h2>Somewhere on the trek</h2>
+  <div class="card">
+    <h3>The cab you remembered</h3>
+    <p>
+      I had to arrange a cab for my trek the
+      following day. You remembered that.
+      A small thing, but I noticed.
+    </p>
+    <h3>The front seat conversations</h3>
+    <p>
+      We sat together, and I started asking you
+      about makeup products. What was this?
+      What was that?
+    </p>
+    <p>
+      Probably not the most exciting subject
+      for you, but I liked talking to you.
+    </p>
+    <h3>You were there</h3>
+    <p>
+      I had been fasting the previous day,
+      so I was feeling a little weak when
+      the trek started. You helped me out,
+      and I remember how supported I felt.
+    </p>
+  </div>
+  <button class="btn" onclick="nextScene()">And then there was UNO →</button>
+</section>
+
+<!-- SCENE 7: UNO -->
+<section class="scene" id="scene6">
+  <div class="eyebrow">Chapter five · The late-night chapter</div>
+  <div class="ornament">♡</div>
+  <h2>Draw four. Draw six. Draw ten.</h2>
+  <div class="card">
+    <p>
+      I still remember our UNO games.
+    </p>
+    <p>
+      I kept giving you draw cards.
+      Draw four, draw six, draw ten...
+      and you just kept taking them!
+    </p>
+    <p>
+      You were a little irritated, but you
+      still played along with me.
+    </p>
+    <p>
+      And then we started talking.
+      I shared so much with you, and the night
+      somehow became one long conversation.
+    </p>
+    <p>
+      You said goodnight before sleeping.
+      And I think I still had a hundred things
+      I could have talked to you about.
+    </p>
+  </div>
+  <div class="script">I would still give you all the draw cards.</div>
+  <button class="btn" onclick="nextScene()">Now, the stars... →</button>
+</section>
+
+<!-- SCENE 8: STARGAZING -->
+<section class="scene dark" id="scene7">
+  <div id="stars"></div>
+  <div class="eyebrow">Chapter six · Under the same sky</div>
+  <div class="ornament">✦ ✧ ✦</div>
+  <h2>The night things changed</h2>
+  <p>
+    The second day felt different.
+    The eye contacts, the teasing, the way
+    you never really left my side...
+  </p>
+  <p>
+    We talked about our feelings.
+    About what was happening between us.
+    About the things we were both trying
+    to understand.
+  </p>
+  <p>
+    And somewhere in all those conversations,
+    we realised that maybe we weren't imagining
+    the connection after all.
+  </p>
+  <div class="ornament">✧</div>
+  <h2>Our first kiss.</h2>
+  <p>
+    Under the stars, a moment that became
+    one of my favourite memories.
+  </p>
+  <div class="script">Some nights stay with you forever.</div>
+  <button class="btn" onclick="nextScene()">Keep our story going →</button>
+</section>
+
+<!-- SCENE 9: GHANDRUK -->
+<section class="scene paper" id="scene8">
+  <div class="eyebrow">Chapter seven · Ghandruk</div>
+  <div class="ornament">☾</div>
+  <h2>A blanket and a sky full of stars</h2>
+  <div class="card">
+    <p>
+      As we descended towards Ghandruk,
+      there was another little moment I
+      never wanted to forget.
+    </p>
+    <p>
+      When everyone had gone to sleep,
+      we found our own quiet little corner.
+    </p>
+    <p>
+      We sat together under a blanket,
+      looking up at the stars.
+    </p>
+    <p>
+      No grand plans. No big speeches.
+      Just you, me, and a beautiful night.
+    </p>
+  </div>
+  <div class="script">If I could keep one night in a photograph...</div>
+  <button class="btn" onclick="nextScene()">There was life after Nepal →</button>
+</section>
+
+<!-- SCENE 10: AFTER NEPAL -->
+<section class="scene" id="scene9">
+  <div class="eyebrow">Chapter eight · After the mountains</div>
+  <h2>The story didn't end in Nepal</h2>
+  <div class="card">
+    <h3>Gorakhpur</h3>
+    <p>
+      We got to spend more time together,
+      and made more little memories.
+    </p>
+    <h3>Mumbai</h3>
+    <p>
+      Then came my vacation in Mumbai.
+      We found little moments together,
+      even when everyone else was around.
+    </p>
+    <p>
+      Those small chances to spend time with you
+      meant more to me than you probably knew.
+    </p>
+    <h3>Now, two different cities</h3>
+    <p>
+      You have your life in Mumbai.
+      I'm studying in Tbilisi.
+      And now there are kilometres between us.
+    </p>
+  </div>
+  <div class="script">But distance hasn't made you any less special.</div>
+  <button class="btn" onclick="nextScene()">One last page... ♡</button>
+</section>
+
+<!-- SCENE 11: ENVELOPE -->
+<section class="scene hero" id="scene10">
+  <div class="eyebrow">The last chapter</div>
+  <div class="ornament">♡</div>
+  <h2>Something I've wanted to tell you</h2>
+  <p>
+    We've been through so many little moments.
+    Now I want to tell you something
+    that comes straight from my heart.
+  </p>
+
+  <div class="letter-wrap" onclick="openLetter()" role="button" aria-label="Open my letter">
+    <div class="envelope" id="envelope"></div>
+  </div>
+
+  <div class="muted" id="envelopeHint">Tap the envelope to open it ♡</div>
+
+  <div class="letter" id="letter">
+    <div class="stamp">JUST FOR YOU</div>
+    <h2>Dear Mandan,</h2>
+    <p>
+      I don't know exactly when it happened.
+    </p>
+    <p>
+      Maybe it was at Gorakhpur airport.
+      Maybe it was during those little eye
+      contacts in Pokhara. Maybe it was when
+      you helped me on the trek, or when we
+      sat together under the stars in Ghandruk.
+    </p>
+    <p>
+      But somewhere between all those moments,
+      you became someone really special to me.
+    </p>
+    <p>
+      I've liked you for a while.
+      And I've wanted to be brave enough
+      to tell you how I really feel.
+    </p>
+    <h2 class="script" style="text-align:center">
+      I love you. ♡
+    </h2>
+    <p>
+      I don't want to leave this as just a
+      beautiful story about Nepal.
+      I'd love to see what our next chapters
+      could look like together.
+    </p>
+    <h2 style="text-align:center">Will you be my boyfriend?</h2>
+    <div class="answers">
+      <button class="btn" onclick="sayYes()">YES, I WILL ♡</button>
+      <button class="btn btn-outline" onclick="sayNo()">No</button>
+    </div>
+    <div id="answerResult"></div>
+  </div>
+</section>
+
+<footer>Made with love, by Coconut ♡</footer>
+
+<nav class="navigation">
+  <button onclick="previousScene()">← Back</button>
+  <span id="counter">01 / 11</span>
+  <button onclick="nextScene()">Next →</button>
+</nav>
+
+<script>
+let current = 0;
+const scenes = document.querySelectorAll('.scene');
+const total = scenes.length;
+
+function showScene(index) {
+  if (index < 0 || index >= total) return;
+
+  scenes[current].classList.remove('active');
+  current = index;
+  scenes[current].classList.add('active');
+
+  document.getElementById('counter').textContent =
+    String(current + 1).padStart(2, '0') +
+    ' / ' + String(total).padStart(2, '0');
+
+  document.getElementById('progress').style.width =
+    ((current + 1) / total * 100) + '%';
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function nextScene() {
+  showScene(current + 1);
+}
+
+function previousScene() {
+  showScene(current - 1);
+}
+
+function openLetter() {
+  const envelope = document.getElementById('envelope');
+  const letter = document.getElementById('letter');
+
+  envelope.classList.add('open');
+  letter.classList.add('show');
+
+  document.getElementById('envelopeHint').textContent =
+    'A little piece of my heart ♡';
+
+  setTimeout(() => {
+    letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 350);
+}
+
+function sayYes() {
+  const result = document.getElementById('answerResult');
+  result.style.display = 'block';
+  result.innerHTML = `
+    <div style="font-size:36px">♡ ♥ ♡</div>
+    <h2>Our next chapter begins!</h2>
+    <p>
+      You have no idea how happy this makes me.
+      Here's to more memories, more laughter,
+      more adventures, and more us.
+    </p>
+    <div class="script">I love you, Mandan. ♡</div>
+  `;
+  makeHearts();
+  result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function sayNo() {
+  const result = document.getElementById('answerResult');
+  result.style.display = 'block';
+  result.innerHTML = `
+    <h2>Thank you for being honest. ♡</h2>
+    <p>
+      I meant every word, and I respect how you feel.
+      I'm still glad I got to share my story with you.
+    </p>
+  `;
+  result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function makeHearts() {
+  const symbols = ['♡', '♥', '✧', '✿'];
+
+  for (let i = 0; i < 35; i++) {
+    const heart = document.createElement('span');
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.position = 'fixed';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = '-30px';
+    heart.style.color = '#bd7e80';
+    heart.style.fontSize = (15 + Math.random() * 22) + 'px';
+    heart.style.zIndex = '100';
+    heart.style.pointerEvents = 'none';
+
+    document.body.appendChild(heart);
+
+    const duration = 2200 + Math.random() * 2000;
+
+    heart.animate([
+      { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+      { transform: 'translateY(105vh) rotate(400deg)', opacity: 0 }
+    ], { duration, easing: 'ease-in' });
+
+    setTimeout(() => heart.remove(), duration);
+  }
+}
+
+// Decorative stars in the night chapter
+const stars = document.getElementById('stars');
+
+for (let i = 0; i < 45; i++) {
+  const star = document.createElement('span');
+  star.className = 'star';
+  star.textContent = '✦';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.fontSize = (7 + Math.random() * 12) + 'px';
+  star.style.animationDelay = Math.random() * 3 + 's';
+  stars.appendChild(star);
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowRight') nextScene();
+  if (event.key === 'ArrowLeft') previousScene();
+});
+</script>
+
+</body>
+</html>
